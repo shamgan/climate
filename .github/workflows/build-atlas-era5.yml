@@ -7,12 +7,14 @@ on:
       - '.github/workflows/build-atlas-era5.yml'
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: atlas-era5-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   prepare-era5:
+    permissions:
+      contents: write
     if: github.ref == 'refs/heads/atlas-ui-review2-data'
     runs-on: ubuntu-latest
     timeout-minutes: 20
