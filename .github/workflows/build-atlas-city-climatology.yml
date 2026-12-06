@@ -7,9 +7,11 @@ on:
       - .github/workflows/build-atlas-city-climatology.yml
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
   city-climatology:
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
