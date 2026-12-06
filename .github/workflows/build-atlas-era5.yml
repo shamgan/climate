@@ -7,17 +7,19 @@ on:
       - '.github/workflows/build-atlas-era5.yml'
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: atlas-era5-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   prepare-era5:
+    permissions:
+      contents: write
     if: github.ref == 'refs/heads/atlas-ui-review2-data'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
       - run: python -m pip install 'numpy>=2,<3' 'xarray>=2025,<2027' 'netCDF4>=1.7,<2'
       - run: python -u atlas/scripts/build_era5_layers.py
       - name: Save verified climate grids on the isolated data branch
